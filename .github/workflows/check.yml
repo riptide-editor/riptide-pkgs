@@ -25,8 +25,8 @@ defaults:
 
 env:
   ZIG_VERSION: 0.17.1
-  # riptide-editor/riptide's dev, with `environment` in a manifest's `terminal_profile`
-  RIPTIDE_COMMIT: 38835ada0c289c01d34dd9f44443355bde2270f0
+  # riptide-editor/riptide's dev, with `clang_tidy` in a manifest
+  RIPTIDE_COMMIT: c738a3e8aaea4f09d3ef29529ea05d18610d8a9d
 
 jobs:
   manifests:

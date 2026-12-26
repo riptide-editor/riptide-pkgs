@@ -1,8 +1,8 @@
 name: Lint
 
-# The Markdown and the spelling, as RIPTIDE's lint job checks them, for every
-# pull request (the manifests come from outside, into dev) and every push to
-# main.
+# The Markdown and the spelling, as RIPTIDE's lint job checks them, and the
+# scripts, for every pull request (the manifests come from outside, into dev)
+# and every push to main.
 
 on:
   push:
@@ -34,3 +34,6 @@ jobs:
 
       - name: Spelling
         run: bash .github/workflows/spelling.sh
+
+      - name: Scripts
+        run: shellcheck tools/*.sh .github/workflows/*.sh

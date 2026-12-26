@@ -1,0 +1,26 @@
+// clang-tidy 23.1.0, out of LLVM's own Windows release, unchanged: an unofficial repackaging,
+// https://github.com/riptide-editor/clang-tidy/releases/tag/v23.1.0
+// The SHA-256 and the size are the release page's. The archive holds LLVM's licenses
+// (LICENSE.TXT, licenses) and says which file of LLVM's it was taken from (SOURCE.txt).
+package:
+{
+  name: "clang-tidy"
+  version: "23.1.0"
+  title: "clang-tidy"
+  description: "Clang's static analyzer for C, out of LLVM's release (unofficial repackaging)"
+  homepage: "https://github.com/riptide-editor/clang-tidy"
+  license: "Apache-2.0 WITH LLVM-exception"
+  riptide: "0.1.0"
+  download:
+  {
+    platform: "x86_64-windows"
+    url: "https://github.com/riptide-editor/clang-tidy/releases/download/v23.1.0/clang-tidy-23.1.0-x86_64-windows.zip"
+    sha256: "13371c14074e390cd9bbff1733a276613a79b7fd39ad9b744564caaf0c29c6a7"
+    size: 23915461
+    format: "zip"
+  }
+  clang_tidy:
+  {
+    command: "clang-tidy-23.1.0/bin/clang-tidy.exe"
+  }
+}

@@ -1,0 +1,13 @@
+# Where each package's new releases are looked for (tools/updates.sh):
+# NAME KIND REPOSITORY TAGS
+# KIND is release (GitHub releases, prereleases left out) or tag (a repository
+# that tags its files without a release); TAGS is what its tags match.
+# clang-tidy keeps to its repackaging, whose version is that of RIPTIDE's clangd.
+clang-tidy release riptide-editor/clang-tidy ^v[0-9.]+$
+noto-sans-hk tag notofonts/noto-cjk ^Sans[0-9.]+$
+noto-sans-jp tag notofonts/noto-cjk ^Sans[0-9.]+$
+noto-sans-kr tag notofonts/noto-cjk ^Sans[0-9.]+$
+noto-sans-sc tag notofonts/noto-cjk ^Sans[0-9.]+$
+noto-sans-tc tag notofonts/noto-cjk ^Sans[0-9.]+$
+powershell release PowerShell/PowerShell ^v[0-9.]+$
+zls release zigtools/zls ^[0-9.]+$

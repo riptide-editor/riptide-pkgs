@@ -1,0 +1,48 @@
+name: Updates
+
+# Each week, looks for a newer release of every package (tools/updates.sh) and
+# files an issue for each, with the manifest it would have; a pull request is
+# made from it by hand, as the organization does not let workflows open one.
+# Red when a package's releases could not be read or it is not tracked.
+
+on:
+  schedule:
+    - cron: "41 7 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only report what would be filed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  updates:
+    name: Updates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            bash tools/updates.sh --issues --dry-run
+          else
+            bash tools/updates.sh --issues
+          fi
